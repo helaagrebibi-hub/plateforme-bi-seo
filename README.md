@@ -1,6 +1,6 @@
 # Plateforme de Business Intelligence SEO
 
-Plateforme web qui remplace une analyse SEO manuelle sur tableur : elle **collecte automatiquement** les données de Google Search Console et d'une API SERP, **calcule des KPIs décisionnels**, **qualifie les mots-clés avec un LLM (Gemini)** et restitue le tout dans des **dashboards React**.
+Plateforme web qui remplace une analyse SEO manuelle sur tableur : elle **collecte automatiquement** les données de Google Search Console et d'une API SERP, **calcule des KPIs décisionnels**, **classe l'intention de recherche des mots-clés via l'API Z.AI** et restitue le tout dans des **dashboards React**.
 
 Projet de fin d'études de Licence (PFE), réalisé chez **WAOO Digital** (agence de marketing digital), de février à juin 2026, en équipe de 3, en **Scrum** (4 sprints, sprint reviews avec le Product Owner).
 
@@ -21,7 +21,7 @@ N2 --> API
 API --> DB[(PostgreSQL<br>Neon)]
 API --> K[Moteur de KPIs]
 K --> DB
-API --> LLM[LLM Gemini<br>réponses JSON]
+API --> LLM[API Z.AI<br>modèle GLM]
 LLM --> DB
 DB --> UI[Dashboards React]
 ```
@@ -44,15 +44,15 @@ DB --> UI[Dashboards React]
 | Quick Win | Mots-clés proches du top 3 avec un fort potentiel |
 | Priority Level | Priorité d'action (haute, moyenne, basse) |
 
-**IA générative (Gemini).** Qualification sémantique des mots-clés (intention de recherche, marque ou non, priorité, libellé « Quick Win », « High Potential »…, action SEO conseillée), clustering sémantique des mots-clés, et plan d'action de 5 actions prioritaires généré à partir des KPIs. Prompts structurés avec **sortie JSON imposée**, enregistrée en base pour le dashboard.
+**Intégration d'une API d'IA (Z.AI, modèle GLM).** Appel de l'API Z.AI via son SDK compatible OpenAI pour classer l'intention de recherche des mots-clés et proposer un assistant IA dans la plateforme. Les réponses sont enregistrées en base pour le dashboard.
 
-**API REST et front.** Environ 25 routes Express / TypeScript (authentification JWT, projets, ingestion, calcul des KPIs, opportunités, qualification NLP, clusters, plan d'action, calendrier éditorial, déclenchement des workflows n8n), documentées et testées avec **Swagger**. Front **React** : tableau de bord, opportunités, suivi des mots-clés, projets, calendrier.
+**API REST et front.** Environ 25 routes Express / TypeScript (authentification JWT, projets, ingestion, calcul des KPIs, opportunités, classification des intentions, calendrier éditorial, déclenchement des workflows n8n), documentées avec **Swagger (OpenAPI 3.0)**. Front **React** : tableau de bord, opportunités, suivi des mots-clés, projets, calendrier.
 
 ## Stack
 
-`n8n` · `PostgreSQL (Neon)` · `SQL` · `Node.js` · `Express` · `TypeScript` · `React` · `Recharts` · `Google Gemini API` · `Google Search Console API` · `SERP API` · `JWT` · `Swagger` · `Git`
+`n8n` · `PostgreSQL (Neon)` · `SQL` · `Node.js` · `Express` · `TypeScript` · `React` · `Recharts` · `API Z.AI (GLM)` · `Google Search Console API` · `SERP API` · `JWT` · `Swagger` · `Git`
 
 ## Auteure
 
 **Hela Agrebi**, élève ingénieure en Génie Informatique à CY Tech, à la recherche d'une alternance Data & IA à partir de septembre 2027.
-LinkedIn : [hela-agrebi](https://www.linkedin.com/in/hela-agrebi-934a85334)
+LinkedIn : [hela-agrebi](https://www.linkedin.com/in/hela-agrebi-934a85334) · Portfolio : [helaagrebibi-hub.github.io](https://helaagrebibi-hub.github.io)
